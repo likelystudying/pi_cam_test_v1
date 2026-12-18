@@ -1,4 +1,6 @@
-# picamtest
+# pi_cam_test_v1 (picamtest)
+
+Repository: https://github.com/likelystudying/pi_cam_test_v1
 
 A camera test framework for Raspberry Pi camera modules. Everything runs in
 simulation: a numpy-based camera model and mock rig hardware stand in for the
@@ -138,3 +140,7 @@ Picamera2 (`pip install -e '.[pi]'`, `backend = "picamera2"`). Real rig
 devices (GPIO LED driver, stepper, temperature probe) still need
 implementations of the interfaces in `hardware/base.py`. The rig is mock-only
 for now.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
