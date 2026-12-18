@@ -1,0 +1,25 @@
+# A sensor with defects and a colour cast, for exercising future feature work.
+name = "defective-sensor"
+
+[camera]
+width = 320
+height = 240
+seed = 99
+color_cast = [1.2, 1.0, 0.8]
+shot_noise = 0.03
+read_noise = 0.01
+vignetting = 0.3
+lens_position = 2.5
+focus_target = 1.0
+
+[camera.defects]
+dead_pixels = 12
+hot_pixels = 8
+stuck_pixels = 3
+dust_spots = 2
+
+[storage]
+root = "data-defective"
+
+[processing]
+default_processors = ["image_stats", "frame_integrity", "sharpness_probe"]

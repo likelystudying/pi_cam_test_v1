@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "picamtest"
+version = "0.1.0"
+description = "Camera test framework for Raspberry Pi camera modules, with a fully simulated backend"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1"]
+pi = ["picamera2>=0.3"]
+
+[project.scripts]
+picamtest = "picamtest.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: tests that run full suites or sweeps",
+]
+
+[tool.setuptools.package-data]
+picamtest = ["web/static/*"]

@@ -1,0 +1,38 @@
+name = "bench-default"
+
+[camera]
+backend = "simulated"
+sensor = "imx708"
+width = 320
+height = 240
+seed = 1234
+exposure_us = 10000
+analog_gain = 1.0
+lens_position = 1.0
+focus_target = 1.0
+
+[camera.defects]
+dead_pixels = 0
+hot_pixels = 0
+
+[hardware]
+illuminator_level = 1.0
+focus_min = 0.0
+focus_max = 10.0
+focus_step = 0.05
+
+[storage]
+root = "data"
+max_images = 5000
+
+[web]
+host = "127.0.0.1"
+port = 8080
+
+[processing]
+default_processors = ["image_stats", "frame_integrity"]
+plugins = []
+report_formats = ["json", "markdown", "junit"]
+
+[processors.image_stats]
+max_clipped_ratio = 0.05

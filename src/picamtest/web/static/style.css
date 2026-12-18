@@ -1,0 +1,29 @@
+:root { --bg: #f6f7f9; --fg: #1d2330; --muted: #6b7385; --ok: #1f7a4d; --bad: #b3261e; --warn: #9a6700; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+header { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1.5rem; background: #fff; border-bottom: 1px solid #dde1e7; }
+header h1 { font-size: 1.2rem; margin: 0; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; padding: 1rem 1.5rem; }
+section { background: #fff; border: 1px solid #dde1e7; border-radius: 8px; padding: 1rem; }
+h2 { font-size: 1rem; margin: 0 0 0.75rem; }
+label { display: block; margin-bottom: 0.5rem; color: var(--muted); }
+label input, label select { display: block; width: 100%; margin-top: 0.2rem; padding: 0.3rem; }
+fieldset { border: 1px solid #dde1e7; margin: 0.5rem 0; }
+button { padding: 0.4rem 0.8rem; border: 1px solid #b8bfcc; border-radius: 6px; background: #fff; cursor: pointer; }
+button.danger { color: var(--bad); border-color: var(--bad); }
+table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+th, td { text-align: left; padding: 0.25rem 0.4rem; border-bottom: 1px solid #eef0f3; vertical-align: top; }
+.pill { padding: 0.1rem 0.6rem; border-radius: 999px; background: #e7e9ee; }
+.pill.ok { background: #d8f0e2; color: var(--ok); }
+.pill.bad { background: #f8dcda; color: var(--bad); }
+.status-pass, .status-info { color: var(--ok); }
+.status-fail, .status-error { color: var(--bad); }
+.status-warn { color: var(--warn); }
+.status-skipped { color: var(--muted); }
+#gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.5rem; }
+#gallery figure { margin: 0; cursor: pointer; }
+#gallery img, #detail-img { width: 100%; image-rendering: pixelated; border-radius: 4px; }
+#gallery figcaption { font-size: 0.75rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#events { max-height: 260px; overflow-y: auto; padding-left: 1.5rem; font-size: 0.85rem; }
+pre { max-height: 240px; overflow: auto; background: #f3f4f7; padding: 0.5rem; }
+.pager { margin-top: 0.5rem; display: flex; gap: 0.5rem; }

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>picamtest</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>picamtest</h1>
+  <span id="health" class="pill">checking…</span>
+</header>
+<main>
+  <section id="capture-panel">
+    <h2>Capture</h2>
+    <form id="capture-form">
+      <label>Target
+        <select id="target-type"></select>
+      </label>
+      <label>Target params (JSON)
+        <input id="target-params" type="text" value="{}">
+      </label>
+      <label>Count
+        <input id="count" type="number" min="1" max="50" value="1">
+      </label>
+      <label>Light level
+        <input id="light" type="range" min="0" max="1" step="0.05" value="1">
+      </label>
+      <label>Lens position
+        <input id="lens" type="number" min="0" max="10" step="0.05" value="1">
+      </label>
+      <label>Tags (comma separated)
+        <input id="tags" type="text" placeholder="bench-a, run-1">
+      </label>
+      <fieldset id="processor-list"><legend>Processors</legend></fieldset>
+      <button type="submit">Capture</button>
+    </form>
+    <p id="capture-status" role="status"></p>
+  </section>
+
+  <section id="hardware-panel">
+    <h2>Hardware</h2>
+    <button id="selftest">Run self-test</button>
+    <button id="press-trigger">Press trigger</button>
+    <table id="devices"><thead><tr><th>Device</th><th>State</th><th>Details</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="gallery-panel">
+    <h2>Images <small id="image-total"></small></h2>
+    <div id="gallery"></div>
+    <div class="pager">
+      <button id="prev">Previous</button>
+      <button id="next">Next</button>
+    </div>
+  </section>
+
+  <section id="detail-panel" hidden>
+    <h2>Image <code id="detail-id"></code></h2>
+    <img id="detail-img" alt="captured frame">
+    <table id="detail-results"><thead><tr><th>Processor</th><th>Status</th><th>Score</th><th>Message</th></tr></thead><tbody></tbody></table>
+    <details><summary>Metadata</summary><pre id="detail-meta"></pre></details>
+    <button id="delete-image" class="danger">Delete image</button>
+  </section>
+
+  <section id="events-panel">
+    <h2>Events</h2>
+    <ol id="events" reversed></ol>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
